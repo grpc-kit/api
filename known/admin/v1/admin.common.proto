@@ -1183,8 +1183,6 @@ message OAuth2Userinfo {
   int64 updated_at = 16;
   // 个人网站地址
   string website = 17;
-  // 按已授权的 federated:id / federated:username scope 返回外部认证来源。
-  map<string, string> federated_claims = 18;
 }
 
 // OAuth2Discovery 提供内置 oidc 服务
