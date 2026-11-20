@@ -129,6 +129,12 @@ message OIDCConfig {
   bool skip_expiry_check = 5;
   bool skip_issuer_check = 6;
   bool insecure_skip_verify = 7;
+  // Optional absolute discovery document URL; empty uses standard issuer discovery.
+  string discovery_url = 8;
+  // Optional callback URI for custom business login flows.
+  string redirect_uri = 9;
+  // Optional scopes for custom business login flows; no defaults are added.
+  repeated string scopes = 10;
 }
 
 message BasicAuth {
