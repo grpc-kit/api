@@ -29,6 +29,7 @@ proto:
 		--go-grpc_out ${GOPATH}/src \
 		./known/admin/v1/*.proto
 
+	# 统一错误响应仅由 OpenAPI 配置引用，合并其协议以确保生成对应定义。
 	protoc -I. \
 		-I/usr/local/include/ \
 		-I${GOPATH}/src \
@@ -40,8 +41,10 @@ proto:
 		--openapiv2_opt disable_service_tags=true \
 		--openapiv2_opt grpc_api_configuration=./known/admin/v1/admin.gateway.yaml \
 		--openapiv2_opt openapi_configuration=./known/admin/v1/admin.openapiv2.yaml \
+		--openapiv2_opt allow_merge=true \
+		--openapiv2_opt merge_file_name=known/admin/v1/admin \
 		--openapiv2_out=json_names_for_fields=false:./ \
-		./known/admin/v1/admin.proto
+		./known/admin/v1/admin.proto ./known/status/v1/response.proto
 
 	@cp ./known/admin/v1/admin.gateway.yaml ${GOPATH}/src/github.com/grpc-kit/pkg/api/known/admin/v1/openapi/admin.gateway.yaml
 	@cp ./known/admin/v1/admin.openapiv2.yaml ${GOPATH}/src/github.com/grpc-kit/pkg/api/known/admin/v1/openapi/admin.openapiv2.yaml
